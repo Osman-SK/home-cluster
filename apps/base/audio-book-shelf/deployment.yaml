@@ -22,7 +22,7 @@ spec:
       containers:
         - name: audio-book-shelf
 
-          image: ghcr.io/advplyr/audiobookshelf:3.0.0
+          image: ghcr.io/advplyr/audiobookshelf:3.0.1
 
           ports:
             - containerPort: 3005
