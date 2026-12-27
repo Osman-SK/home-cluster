@@ -19,8 +19,9 @@ spec:
 
     spec:
       enableServiceLinks: false
+      automountServiceAccountToken: false
       nodeSelector:
-        workload: heavy
+        kubernetes.io/hostname: hp-8200
 
       securityContext:
         runAsUser: 1000
