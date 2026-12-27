@@ -5,7 +5,9 @@ metadata:
 spec:
   selector:
     app: jellyfin
+  type: nodePort
   ports:
     - name: http
       port: 80
       targetPort: http
+      nodePort: 30996
