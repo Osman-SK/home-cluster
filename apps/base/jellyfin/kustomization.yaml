@@ -1,7 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+namespace: media
+labels:
+  - pairs:
+      app.kubernetes.io/name: jellyfin
+      app.kubernetes.io/part-of: media
+    includeSelectors: true
 resources:
-  - namespace.yaml
   - deployment.yaml
   - service.yaml
   - storage.yaml
+images:
+  - name: jellyfin/jellyfin
+    newTag: "12.4"
