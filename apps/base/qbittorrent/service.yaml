@@ -3,9 +3,13 @@ kind: Service
 metadata:
   name: qbittorrent
 spec:
-  type: ClusterIP
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: qbittorrent
+    app.kubernetes.io/part-of: media
   ports:
     - name: http
       port: 8080
       targetPort: http
       protocol: TCP
+      nodePort: 30997
