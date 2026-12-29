@@ -3,9 +3,13 @@ kind: Service
 metadata:
   name: prowlarr
 spec:
-  type: ClusterIP
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: prowlarr
+    app.kubernetes.io/part-of: media
   ports:
     - name: http
       port: 9696
       targetPort: http
       protocol: TCP
+      nodePort: 30991
